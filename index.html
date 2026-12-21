@@ -55997,7 +55997,7 @@ function htmlConDatos() {
 function compartir() {
   guardar();
   const { html, id } = htmlConDatos();
-  const nom = "Viabilidad Inmobiliaria - " + ((S.proyecto.nombre || "proyecto").replace(/[\\/:*?"<>|]+/g, "").trim() || "proyecto") + ".html";
+  const nom = "Rentabilidad Inmobiliaria - " + ((S.proyecto.nombre || "proyecto").replace(/[\\/:*?"<>|]+/g, "").trim() || "proyecto") + ".html";
   const b = new Blob([html], { type: "text/html" }), a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = nom;
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1500);
   try { localStorage.setItem(CLAVE_VISTO, id); } catch (e) {}
