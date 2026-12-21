@@ -22,6 +22,31 @@
   --cost:#9db4c0;
   --sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
 }
+
+/* v167 (pedido de Miguel): pantalla de inicio de sesión con Modo Simplificado / Modo Avanzado */
+#bienv{position:fixed;inset:0;z-index:9000;background:linear-gradient(160deg,#e3f4fb 0%,#fff 55%,#edf6fa 100%);display:flex;align-items:center;justify-content:center;padding:24px;overflow:auto}
+#bienv[hidden]{display:none}
+.bv-caja{max-width:860px;width:100%;text-align:center}
+.bv-logo svg{height:70px;width:auto}
+.bv-caja h1{font-size:28px;margin:14px 0 4px;color:var(--ink)}
+.bv-caja>p{color:var(--ink-3);font-size:16px;margin:0 0 24px}
+.bv-ops{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.bv-op{text-align:left;border:2px solid var(--line-2);background:#fff;border-radius:16px;padding:22px 22px 18px;cursor:pointer;font:inherit;color:var(--ink);box-shadow:0 4px 18px rgba(0,96,134,.08);transition:transform .12s,border-color .12s,box-shadow .12s;display:flex;flex-direction:column;gap:10px}
+.bv-op:hover,.bv-op:focus-visible{transform:translateY(-2px);border-color:var(--brand);box-shadow:0 8px 26px rgba(0,96,134,.18);outline:none}
+.bv-op .ic{font-size:34px;line-height:1}
+.bv-op b{font-size:21px}
+.bv-op .d{color:var(--ink-2);font-size:14.5px;line-height:1.45}
+.bv-op ul{margin:0;padding-left:18px;color:var(--ink-3);font-size:13.5px;line-height:1.5}
+.bv-op .ir{margin-top:auto;align-self:flex-start;background:var(--brand-dark);color:#fff;border-radius:9px;padding:9px 16px;font-weight:700;font-size:15px}
+.bv-op.simple .ir{background:#0b7a4b}
+.bv-op .ult{font-size:12px;color:var(--good);font-weight:700}
+.bv-pie{margin-top:18px;color:var(--ink-3);font-size:13px}
+@media (max-width:640px){.bv-ops{grid-template-columns:1fr}.bv-caja h1{font-size:23px}}
+.modo-chip{border:1px solid var(--line-2);background:#fff;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700;color:var(--brand-dark);cursor:pointer;white-space:nowrap}
+.modo-chip.simple{color:#0b7a4b;border-color:#8fd9b6;background:var(--good-wash)}
+body.modo-simple #tabs [data-tab]:not([data-tab=inicio]):not([data-tab=resumen]){display:none}
+body.modo-simple .ini-dib [data-ini-dibujar]{display:none}
+body.modo-simple .ini-dib .ini-nota{display:none}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
@@ -843,6 +868,7 @@ section.bloque[data-plegada=true] .pleg-h .marca{width:16px;height:16px;font-siz
         <div class="res"><span class="l">Utilidad neta</span><span class="v" id="vNeta"></span><span class="delta" id="vDelta"></span></div>
         <div class="res"><span class="l">Margen</span><span class="v chico" id="vMargen"></span></div>
         <span id="vChip"></span>
+        <button type="button" class="modo-chip" id="bModo" title="Cambiar entre Modo Simplificado y Modo Avanzado">Modo</button>
       </div>
       <nav class="tabs" role="tablist" id="tabs">
         <button role="tab" data-tab="inicio">Inicio <span class="cnt" id="cntInicio"></span></button>
@@ -860,6 +886,43 @@ section.bloque[data-plegada=true] .pleg-h .marca{width:16px;height:16px;font-siz
     </header>
     <div class="cont" id="panel"></div>
   </main>
+</div>
+<div id="bienv" role="dialog" aria-modal="true" aria-labelledby="bvT">
+  <div class="bv-caja">
+    <div class="bv-logo"><svg role="img" aria-label="CV Project" xmlns="http://www.w3.org/2000/svg" viewBox="123.17 279.91 348.22 199.25">
+  <path fill="#1d1d1b" fill-rule="nonzero" d="M 307.925781 309.984375 L 338 309.984375 L 338 279.910156 L 307.925781 279.910156 Z M 307.925781 309.984375"/>
+  <path fill="#00a7e7" fill-rule="nonzero" d="M 296.652344 321.269531 L 296.652344 291.191406 L 206.425781 291.191406 L 206.425781 411.492188 L 326.726562 411.492188 L 326.726562 321.269531 Z M 296.652344 321.269531"/>
+  <path fill="#4a4a49" fill-rule="nonzero" d="M 145.042969 434.046875 C 150.914062 434.046875 161.417969 436.519531 161.417969 443.503906 L 161.417969 447.765625 L 155.734375 447.765625 L 155.734375 445.292969 C 155.734375 441.648438 149.554688 439.792969 145.167969 439.792969 C 136.390625 439.792969 129.59375 446.40625 129.59375 456.230469 C 129.59375 465.75 136.453125 473.351562 145.351562 473.351562 C 154.003906 473.351562 159.132812 467.417969 159.132812 467.417969 L 162.46875 471.867188 C 162.46875 471.867188 156.289062 479.160156 145.289062 479.160156 C 132.25 479.160156 123.167969 469.085938 123.167969 456.230469 C 123.167969 443.625 132.558594 434.046875 145.042969 434.046875"/>
+  <path fill="#4a4a49" fill-rule="nonzero" d="M 167.164062 441.464844 C 166.792969 440.351562 166.175781 440.101562 165.125 440.101562 L 164.261719 440.101562 L 164.261719 434.789062 L 167.722656 434.789062 C 170.808594 434.789062 171.863281 435.46875 172.851562 438.371094 L 182.429688 465.253906 C 183.230469 467.601562 184.097656 471.25 184.097656 471.25 L 184.222656 471.25 C 184.222656 471.25 185.023438 467.601562 185.890625 465.253906 L 195.46875 438.371094 C 196.519531 435.46875 197.507812 434.789062 200.597656 434.789062 L 204.058594 434.789062 L 204.058594 440.101562 L 203.191406 440.101562 C 202.082031 440.101562 201.523438 440.351562 201.152344 441.464844 L 187.433594 478.417969 L 180.882812 478.417969 Z M 167.164062 441.464844"/>
+  <path fill="#00a7e7" fill-rule="nonzero" d="M 224.65625 456.972656 C 229.78125 456.972656 232.933594 453.699219 232.933594 448.445312 C 232.933594 443.195312 229.78125 440.101562 224.714844 440.101562 L 216.621094 440.101562 L 216.621094 456.972656 Z M 210.441406 440.101562 L 206.421875 440.101562 L 206.421875 434.789062 L 225.640625 434.789062 C 233.613281 434.789062 239.300781 440.164062 239.300781 448.445312 C 239.300781 456.726562 233.613281 462.289062 225.640625 462.289062 L 216.621094 462.289062 L 216.621094 478.417969 L 210.441406 478.417969 Z M 210.441406 440.101562"/>
+  <path fill="#00a7e7" fill-rule="nonzero" d="M 260.371094 455.738281 C 265.066406 455.738281 267.847656 452.710938 267.847656 447.828125 C 267.847656 442.945312 265.066406 440.101562 260.496094 440.101562 L 252.335938 440.101562 L 252.335938 455.738281 Z M 246.160156 440.101562 L 242.140625 440.101562 L 242.140625 434.789062 L 261.175781 434.789062 C 268.839844 434.789062 274.214844 439.609375 274.214844 447.582031 C 274.214844 454.871094 269.457031 458.457031 266.367188 459.136719 L 266.367188 459.261719 C 266.367188 459.261719 267.476562 459.816406 268.21875 461.238281 L 273.472656 471.683594 C 274.089844 472.980469 275.078125 473.105469 276.5625 473.105469 L 277.367188 473.105469 L 277.367188 478.417969 L 274.335938 478.417969 C 270.9375 478.417969 269.703125 477.984375 268.28125 475.140625 L 262.347656 463.402344 C 261.238281 461.363281 260.433594 461.054688 258.023438 461.054688 L 252.335938 461.054688 L 252.335938 478.417969 L 246.160156 478.417969 Z M 246.160156 440.101562"/>
+  <path fill="#00a7e7" fill-rule="nonzero" d="M 301.402344 473.351562 C 310.242188 473.351562 317.410156 465.933594 317.410156 456.292969 C 317.410156 446.964844 310.242188 439.792969 301.402344 439.792969 C 292.566406 439.792969 285.460938 446.964844 285.460938 456.292969 C 285.460938 465.933594 292.566406 473.351562 301.402344 473.351562 M 301.402344 434.046875 C 314.011719 434.046875 323.835938 443.75 323.835938 456.292969 C 323.835938 469.148438 314.011719 479.160156 301.402344 479.160156 C 288.796875 479.160156 279.035156 469.148438 279.035156 456.292969 C 279.035156 443.75 288.796875 434.046875 301.402344 434.046875"/>
+  <path fill="#4a4a49" fill-rule="nonzero" d="M 326.289062 463.710938 L 332.46875 463.710938 L 332.46875 465.378906 C 332.46875 471.433594 335.929688 473.351562 339.328125 473.351562 C 342.789062 473.351562 346.125 471.3125 346.125 465.625 L 346.125 441.464844 C 346.125 440.535156 345.632812 440.101562 344.765625 440.101562 L 334.074219 440.101562 L 334.074219 434.789062 L 348.351562 434.789062 C 351.132812 434.789062 352.304688 435.960938 352.304688 438.742188 L 352.304688 465.871094 C 352.304688 475.328125 345.691406 479.160156 339.265625 479.160156 C 332.839844 479.160156 326.289062 475.265625 326.289062 465.871094 Z M 326.289062 463.710938"/>
+  <path fill="#4a4a49" fill-rule="nonzero" d="M 362.6875 440.101562 L 358.667969 440.101562 L 358.667969 434.789062 L 384.316406 434.789062 C 387.097656 434.789062 388.269531 435.960938 388.269531 438.742188 L 388.269531 444.242188 L 382.644531 444.242188 L 382.644531 441.464844 C 382.644531 440.535156 382.152344 440.101562 381.285156 440.101562 L 368.867188 440.101562 L 368.867188 453.761719 L 384.128906 453.761719 L 384.128906 459.074219 L 368.867188 459.074219 L 368.867188 471.742188 C 368.867188 472.609375 369.359375 473.105469 370.226562 473.105469 L 382.957031 473.105469 C 383.820312 473.105469 384.316406 472.609375 384.316406 471.742188 L 384.316406 468.964844 L 390 468.964844 L 390 474.460938 C 390 477.242188 388.828125 478.417969 386.046875 478.417969 L 366.640625 478.417969 C 363.859375 478.417969 362.6875 477.242188 362.6875 474.460938 Z M 362.6875 440.101562"/>
+  <path fill="#4a4a49" fill-rule="nonzero" d="M 414.53125 434.046875 C 420.402344 434.046875 430.910156 436.519531 430.910156 443.503906 L 430.910156 447.765625 L 425.222656 447.765625 L 425.222656 445.292969 C 425.222656 441.648438 419.046875 439.792969 414.65625 439.792969 C 405.882812 439.792969 399.082031 446.40625 399.082031 456.230469 C 399.082031 465.75 405.941406 473.351562 414.84375 473.351562 C 423.492188 473.351562 428.621094 467.417969 428.621094 467.417969 L 431.960938 471.867188 C 431.960938 471.867188 425.78125 479.160156 414.78125 479.160156 C 401.742188 479.160156 392.65625 469.085938 392.65625 456.230469 C 392.65625 443.625 402.050781 434.046875 414.53125 434.046875"/>
+  <path fill="#4a4a49" fill-rule="nonzero" d="M 449.570312 440.101562 L 440.796875 440.101562 C 439.929688 440.101562 439.4375 440.535156 439.4375 441.464844 L 439.4375 444.242188 L 433.9375 444.242188 L 433.9375 438.496094 C 433.9375 435.714844 434.863281 434.789062 437.644531 434.789062 L 467.675781 434.789062 C 470.457031 434.789062 471.386719 435.714844 471.386719 438.496094 L 471.386719 444.242188 L 465.882812 444.242188 L 465.882812 441.464844 C 465.882812 440.535156 465.390625 440.101562 464.527344 440.101562 L 455.75 440.101562 L 455.75 478.417969 L 449.570312 478.417969 Z M 449.570312 440.101562"/>
+</svg>
+</div>
+    <h1 id="bvT">Viabilidad inmobiliaria</h1>
+    <p>¿Cómo quieres ingresar los datos para calcular la rentabilidad?</p>
+    <div class="bv-ops">
+      <button type="button" class="bv-op simple" data-modo="simple">
+        <span class="ic" aria-hidden="true">⚡</span><b>Modo Simplificado</b>
+        <span class="d">Solo los datos mínimos en una pantalla. Todo lo demás se completa con valores recomendados.</span>
+        <ul><li>Distrito, área y precio del terreno</li><li>Altura (pisos) y precio de venta</li><li>Medidas y frentes del terreno con sus retiros</li><li>Resultados: utilidad, margen y TIR</li></ul>
+        <span class="ult" data-ult="simple" hidden>✓ Último modo usado</span>
+        <span class="ir">Entrar en modo simplificado</span>
+      </button>
+      <button type="button" class="bv-op" data-modo="avanzado">
+        <span class="ic" aria-hidden="true">🛠</span><b>Modo Avanzado</b>
+        <span class="d">Todas las pestañas para ajustar cada dato del proyecto.</span>
+        <ul><li>Plano del terreno, torres, ductos y 3D</li><li>Parámetros por torre y frente, sótanos, agua</li><li>Ventas, costos detallados y flujo de caja</li><li>Escenarios y reporte completo</li></ul>
+        <span class="ult" data-ult="avanzado" hidden>✓ Último modo usado</span>
+        <span class="ir">Entrar en modo avanzado</span>
+      </button>
+    </div>
+    <p class="bv-pie">Puedes cambiar de modo cuando quieras con el botón «Modo» de la barra superior. Tus datos se mantienen en los dos modos.</p>
+  </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -55951,6 +56014,31 @@ S.escenarios.forEach((e) => {
 });
 S.escenarios.forEach((e) => { if (e.data.terreno.tipo_cambio == null) { e.data.terreno.tipo_cambio = S.tcRef.valor; e.data.tc_auto = true; } });
 S.tab = "inicio"; // v158 (pedido de Miguel): al abrir el HTML se piden primero los datos mínimos
+// ── v167 (pedido de Miguel): inicio de sesión con Modo Simplificado / Modo Avanzado ─────────────
+// Se muestra al abrir el HTML. Simplificado: solo Inicio y Resultados (sin plano); Avanzado: todas las pestañas.
+// El modo se recuerda en localStorage "cvproject-modo"; los datos son los mismos en ambos.
+const CLAVE_MODO = "cvproject-modo", TABS_SIMPLE = ["inicio", "resumen"];
+let MODO = null; try { MODO = localStorage.getItem(CLAVE_MODO); } catch (_) {}
+function aplicarModo(m) {
+  MODO = m === "simple" ? "simple" : "avanzado"; try { localStorage.setItem(CLAVE_MODO, MODO); } catch (_) {}
+  document.body.classList.toggle("modo-simple", MODO === "simple");
+  const b = document.getElementById("bModo"); if (b) { b.textContent = MODO === "simple" ? "⚡ Modo Simplificado ⇄" : "🛠 Modo Avanzado ⇄"; b.classList.toggle("simple", MODO === "simple"); }
+}
+function abrirBienvenida() {
+  const w = document.getElementById("bienv"); w.hidden = false;
+  w.querySelectorAll("[data-ult]").forEach((x) => { x.hidden = x.dataset.ult !== MODO; });
+  (w.querySelector(`[data-modo="${MODO || "simple"}"]`) || w.querySelector("[data-modo]")).focus();
+}
+document.getElementById("bienv").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-modo]"); if (!b) return;
+  aplicarModo(b.dataset.modo); document.getElementById("bienv").hidden = true;
+  if (MODO === "simple" && !TABS_SIMPLE.includes(S.tab)) S.tab = "inicio";
+  if (typeof ir === "function") ir(S.tab === "resumen" ? "resumen" : "inicio"); 
+});
+document.getElementById("bModo").addEventListener("click", abrirBienvenida);
+if (MODO) aplicarModo(MODO); else document.getElementById("bModo").textContent = "Modo ⇄";
+abrirBienvenida();
+
 // Escenarios guardados antes de existir el flujo: se les dan los supuestos por defecto.
 S.escenarios.forEach((e) => { if (!e.data.depositos) e.data.depositos = {}; if (!e.data.extra) e.data.extra = {}; });
 S.escenarios.forEach((e) => { e.data.flujo = { ...M.SUPUESTOS_FLUJO_DEFECTO, ...(e.data.flujo || {}) }; });
@@ -59219,6 +59307,7 @@ function plegar(sec, cerrar, sinEnc) {
   if (!cerrar && sec.querySelector("#plWrap")) { if (!sinEnc) encuadrarPlano(); dibujarPlano(); }
 }
 function ir(tab, sec) {
+  if (MODO === "simple" && !TABS_SIMPLE.includes(tab)) aplicarModo("avanzado"); // un enlace a otra pestaña pasa a Modo Avanzado
   // v96 (pedido de Miguel): al entrar a una pestaña todos los cuadros desplegables están contraídos;
   // solo se abre el que se elige (botón o título) y los demás se cierran. Un destino explícito (sec) sí se abre.
   if (tab !== S.tab) { S.plegadas = {}; S.abierta = null; notarAbierta = false; ventAbierta = null; torreAbierta = null; filaTorresX = 0; }
