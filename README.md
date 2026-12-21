@@ -1,4 +1,4 @@
-# Viabilidad Inmobiliaria
+# Rentabilidad Inmobiliaria
 
 App de un solo archivo HTML para evaluar la viabilidad de proyectos inmobiliarios: terreno, normativa, cabida de departamentos, costos, ventas, flujo y rentabilidad.
 
